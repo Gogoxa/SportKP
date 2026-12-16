@@ -8,3 +8,6 @@ packages/
 *.log
 appsettings.Development.json
 App.config
+*.tmp
+*.bak
+*.Backup.tmp
