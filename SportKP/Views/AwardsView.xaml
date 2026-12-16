@@ -1,0 +1,92 @@
+﻿<UserControl x:Class="SportKP.Views.AwardsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="5"/>
+            <ColumnDefinition Width="1.5*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBox x:Name="SearchBox" Width="200" Height="30"
+                         TextChanged="SearchBox_TextChanged"
+                         VerticalContentAlignment="Center" Padding="5,0"/>
+                <TextBlock x:Name="CountText" Margin="15,0,0,0"
+                           VerticalAlignment="Center" Foreground="Gray"/>
+            </StackPanel>
+
+            <DataGrid x:Name="AwardsGrid" Grid.Row="1"
+                      AutoGenerateColumns="False" IsReadOnly="True"
+                      CanUserAddRows="False" SelectionMode="Single"
+                      GridLinesVisibility="Horizontal"
+                      AlternatingRowBackground="#F5F7FB">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Соревнование" Binding="{Binding competition_name}" Width="*"/>
+                    <DataGridTextColumn Header="Награда" Binding="{Binding award_type}" Width="120"/>
+                    <DataGridTextColumn Header="Место" Binding="{Binding place}" Width="100"/>
+                    <DataGridTextColumn Header="Дата вручения" Binding="{Binding AwardDateDisplay}" Width="110"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+
+        <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Background="#E0E0E0" />
+
+        <Border Grid.Column="2" Background="White" CornerRadius="5" Padding="15" 
+                Margin="10,0,0,0" BorderBrush="#E0E0E0" BorderThickness="1">
+            <Grid>
+                <TextBlock Text="Выберите награду из списка" 
+                           VerticalAlignment="Center" HorizontalAlignment="Center"
+                           FontSize="16" Foreground="Gray">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding SelectedItem, ElementName=AwardsGrid}" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+                <ScrollViewer>
+                    <StackPanel DataContext="{Binding SelectedItem, ElementName=AwardsGrid}">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Visible"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedItem, ElementName=AwardsGrid}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+
+                        <TextBlock Text="{Binding competition_name}" FontSize="20" FontWeight="Bold" Foreground="#2C2C54" TextWrapping="Wrap"/>
+
+                        <TextBlock Text="{Binding PlaceDisplay}" FontSize="28" FontWeight="Bold" Foreground="#D4AF37" Margin="0,10,0,15"/>
+
+                        <TextBlock Text="Тип награды:" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding award_type}" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Дата вручения:" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding AwardDateDisplay}" Margin="0,0,0,15"/>
+
+                        <StackPanel x:Name="AthleteInfoPanel">
+                            <TextBlock Text="Спортсмен:" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding athlete_name}" Margin="0,0,0,10"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

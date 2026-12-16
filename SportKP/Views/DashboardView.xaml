@@ -1,0 +1,85 @@
+﻿<UserControl x:Class="SportKP.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="20" Background="#F5F7FB">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+
+            <TextBlock Text="Добро пожаловать!" FontSize="28" FontWeight="Bold" 
+                       Foreground="#2C2C54" HorizontalAlignment="Center" Margin="0,0,0,40"/>
+
+            <WrapPanel HorizontalAlignment="Center" MaxWidth="800">
+
+                <Border Width="220" Height="100" Background="White" CornerRadius="10" Margin="10" 
+                        BorderBrush="#E0E0E0" BorderThickness="1">
+                    <Grid Margin="15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Тренеров" FontSize="14" Foreground="Gray"/>
+                            <TextBlock x:Name="TxtCoaches" Text="0" FontSize="24" FontWeight="Bold" Foreground="#4A6CF7"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Width="220" Height="100" Background="White" CornerRadius="10" Margin="10" 
+                        BorderBrush="#E0E0E0" BorderThickness="1">
+                    <Grid Margin="15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Спортсменов" FontSize="14" Foreground="Gray"/>
+                            <TextBlock x:Name="TxtAthletes" Text="0" FontSize="24" FontWeight="Bold" Foreground="#4A6CF7"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Width="220" Height="100" Background="White" CornerRadius="10" Margin="10" 
+                        BorderBrush="#E0E0E0" BorderThickness="1">
+                    <Grid Margin="15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Спорт. клубов" FontSize="14" Foreground="Gray"/>
+                            <TextBlock x:Name="TxtClubs" Text="0" FontSize="24" FontWeight="Bold" Foreground="#4A6CF7"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Width="220" Height="100" Background="White" CornerRadius="10" Margin="10" 
+                        BorderBrush="#E0E0E0" BorderThickness="1">
+                    <Grid Margin="15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Соревнований" FontSize="14" Foreground="Gray"/>
+                            <TextBlock x:Name="TxtCompetitions" Text="0" FontSize="24" FontWeight="Bold" Foreground="#4A6CF7"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Width="220" Height="100" Background="White" CornerRadius="10" Margin="10" 
+                        BorderBrush="#E0E0E0" BorderThickness="1">
+                    <Grid Margin="15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Сооружений" FontSize="14" Foreground="Gray"/>
+                            <TextBlock x:Name="TxtFacilities" Text="0" FontSize="24" FontWeight="Bold" Foreground="#4A6CF7"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+            </WrapPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

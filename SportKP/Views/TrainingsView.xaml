@@ -1,0 +1,118 @@
+﻿<UserControl x:Class="SportKP.Views.TrainingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="15">
+        <TextBlock x:Name="AccessDeniedText" Text="Раздел тренировок вам недоступен." 
+                   VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="18" Foreground="Gray" Visibility="Collapsed"/>
+
+        <Grid x:Name="MainContent">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="1.5*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Расписание тренировок" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" Foreground="#2C2C54"/>
+                    <Button x:Name="BtnAdd" Style="{StaticResource PrimaryDarkButton}" Content="Добавить" Margin="20,0,0,0" Click="BtnAdd_Click" Visibility="Collapsed"/>
+                </StackPanel>
+
+                <DataGrid x:Name="ScheduleGrid" Grid.Row="1"
+                          AutoGenerateColumns="False" IsReadOnly="True"
+                          CanUserAddRows="False" SelectionMode="Single"
+                          SelectionChanged="ScheduleGrid_SelectionChanged"
+                          GridLinesVisibility="Horizontal"
+                          AlternatingRowBackground="#F5F7FB">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Дата и время" Binding="{Binding DateDisplay}" Width="140"/>
+                        <DataGridTextColumn Header="Вид спорта" Binding="{Binding sport_name}" Width="*"/>
+                        <DataGridTextColumn Header="Тренер" Binding="{Binding coach_name}" Width="*"/>
+                        <DataGridTextColumn Header="Длит." Binding="{Binding duration_minutes, StringFormat={}{0} мин}" Width="80"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+
+            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Background="#E0E0E0" />
+
+            <Border Grid.Column="2" Background="White" CornerRadius="5" Padding="15" 
+                    Margin="10,0,0,0" BorderBrush="#E0E0E0" BorderThickness="1">
+                <Grid>
+                    <TextBlock Text="Выберите тренировку из списка" 
+                               VerticalAlignment="Center" HorizontalAlignment="Center"
+                               FontSize="16" Foreground="Gray">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedItem, ElementName=ScheduleGrid}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+
+                    <ScrollViewer>
+                        <StackPanel DataContext="{Binding SelectedItem, ElementName=ScheduleGrid}">
+                            <StackPanel.Style>
+                                <Style TargetType="StackPanel">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding SelectedItem, ElementName=ScheduleGrid}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </StackPanel.Style>
+
+                            <TextBlock Text="{Binding sport_name}" FontSize="22" FontWeight="Bold" Foreground="#2C2C54" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding DateDisplay}" FontSize="16" Foreground="#5B6CFF" Margin="0,5,0,15"/>
+
+                            <TextBlock Text="Тренер:" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding coach_name}" Margin="0,0,0,10"/>
+
+                            <Border x:Name="AthleteActionPanel" Margin="0,15,0,0" Padding="10" CornerRadius="5" Background="#F5F7FB" Visibility="Collapsed">
+                                <StackPanel>
+                                    <TextBlock Text="Ваш статус:" FontWeight="Bold" Margin="0,0,0,5"/>
+                                    <TextBlock Text="{Binding StatusDisplay}" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
+
+                                    <Button x:Name="BtnToggleParticipation" Content="{Binding ActionButtonText}" 
+                                            Height="35" Background="#5B6CFF" Foreground="White" BorderThickness="0"
+                                            Click="BtnToggleParticipation_Click"/>
+                                </StackPanel>
+                            </Border>
+
+                            <StackPanel x:Name="ParticipantsPanel" Visibility="Collapsed" Margin="0,20,0,0">
+                                <TextBlock Text="Состав группы:" FontWeight="Bold" Margin="0,0,0,5"/>
+                                <DataGrid x:Name="ParticipantsGrid"
+                                          AutoGenerateColumns="False" IsReadOnly="True"
+                                          CanUserAddRows="False" SelectionMode="Single"
+                                          Height="250"
+                                          GridLinesVisibility="Horizontal"
+                                          AlternatingRowBackground="#F5F7FB">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Фамилия" Binding="{Binding last_name}" Width="*"/>
+                                        <DataGridTextColumn Header="Имя" Binding="{Binding first_name}" Width="*"/>
+                                        <DataGridTextColumn Header="Разряд" Binding="{Binding sport_rank}" Width="100"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+
+                            <Button x:Name="BtnEdit" Content="Редактировать тренировку" Height="35" Margin="0,20,0,0"
+                                Click="BtnEdit_Click" Visibility="Collapsed"/>
+                            <Button x:Name="BtnDelete" Content="Удалить"  Height="35" Margin="0,10,0,0" 
+                                Style="{StaticResource DangerButton}"  
+                                Click="BtnDelete_Click" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

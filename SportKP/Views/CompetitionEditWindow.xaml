@@ -1,0 +1,48 @@
+﻿<Window x:Class="SportKP.Views.CompetitionEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование соревнования" Height="600" Width="400"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0">
+            <StackPanel>
+                <TextBlock Text="Название*" FontWeight="Bold"/>
+                <TextBox x:Name="NameBox" Height="30" Margin="0,2,0,10" Padding="5,0" VerticalContentAlignment="Center"/>
+
+                <TextBlock Text="Вид спорта*" FontWeight="Bold"/>
+                <ComboBox x:Name="SportBox" DisplayMemberPath="name" SelectedValuePath="sport_id" Height="30" Margin="0,2,0,10"/>
+
+                <TextBlock Text="Организатор*" FontWeight="Bold"/>
+                <ComboBox x:Name="OrganizerBox" DisplayMemberPath="name" SelectedValuePath="organizer_id" Height="30" Margin="0,2,0,10"/>
+
+                <TextBlock Text="Сооружение*" FontWeight="Bold"/>
+                <ComboBox x:Name="FacilityBox" DisplayMemberPath="name" SelectedValuePath="facility_id" Height="30" Margin="0,2,0,10"/>
+
+                <TextBlock Text="Уровень*" FontWeight="Bold"/>
+                <ComboBox x:Name="LevelBox" Height="30" Margin="0,2,0,10">
+                    <ComboBoxItem Content="Международный" Tag="международный"/>
+                    <ComboBoxItem Content="Всероссийский" Tag="всероссийский"/>
+                    <ComboBoxItem Content="Межрегиональный" Tag="межрегиональный"/>
+                    <ComboBoxItem Content="Региональный" Tag="региональный"/>
+                    <ComboBoxItem Content="Муниципальный" Tag="муниципальный"/>
+                </ComboBox>
+
+                <TextBlock Text="Дата начала*" FontWeight="Bold"/>
+                <DatePicker x:Name="StartDatePicker" Height="30" Margin="0,2,0,10" SelectedDateFormat="Short"/>
+
+                <TextBlock Text="Дата окончания*" FontWeight="Bold"/>
+                <DatePicker x:Name="EndDatePicker" Height="30" Margin="0,2,0,10" SelectedDateFormat="Short"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Сохранить" Width="100" Height="35" Margin="0,0,10,0" Style="{StaticResource PrimaryDarkButton}"  Click="Save_Click"/>
+            <Button Content="Отмена" Width="80" Height="35" Style="{StaticResource DangerButton}" Click="Cancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,98 @@
+﻿<Window x:Class="SportKP.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SportKP"
+        mc:Ignorable="d"
+        Title="SportKP" Height="800" Width="1200"
+        Icon="/Images/app.ico">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#2C2C54" Height="50">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Margin="0,0,20,0">
+                    <Image Source="/Images/user.png" Width="24" Height="24"
+               Margin="0,0,8,0"/>
+                    <TextBlock x:Name="UserNameText" Text="guest" Foreground="White" VerticalAlignment="Center"/>
+                    <TextBlock Text=" - " Foreground="White" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="UserRoleText" Text="guest" Foreground="White"
+                   VerticalAlignment="Center"/>
+                    <Button Content="Выйти" Margin="10,0,10,0" Padding="10,0,10,0" Click="Logout_Click" Background="#2C2C54" Foreground="White" BorderThickness="0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Menu Grid.Row="1" Background="White" Height="40" VerticalContentAlignment="Center" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+            <Menu.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Rows="1" HorizontalAlignment="Stretch"/>
+                </ItemsPanelTemplate>
+            </Menu.ItemsPanel>
+
+            <Menu.Resources>
+                <Style TargetType="MenuItem">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Foreground" Value="#4A5568"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="FontSize" Value="12"/>
+                    <Setter Property="Margin" Value="2,0"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter Property="Background" Value="#F0F4FF"/>
+                            <Setter Property="Foreground" Value="#4A6CF7"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+
+                <Style TargetType="MenuItem" x:Key="SubItem">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Foreground" Value="#2C2C54"/>
+                    <Setter Property="Padding" Value="15,8"/>
+                    <Setter Property="FontWeight" Value="Normal"/>
+                    <Setter Property="FontSize" Value="14"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter Property="Background" Value="#4A6CF7"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Menu.Resources>
+
+            <MenuItem x:Name="MenuDashboard" Header="Главная" Click="OpenDashboard_Click" HorizontalContentAlignment="Center"/>
+            <MenuItem x:Name="MenuSports" Header="Спорт" HorizontalContentAlignment="Center">
+                <MenuItem Header="Виды спорта" Click="OpenSports_Click"/>
+                <MenuItem Header="Инвентарь" Click="OpenInventory_Click"/>
+            </MenuItem>
+            <MenuItem x:Name="MenuAthletes" Header="Спортсмены" HorizontalContentAlignment="Center">
+                <MenuItem Header="Список спортсменов" Click="OpenAthletes_Click"/>
+                <MenuItem Header="Спортивные клубы" Click="OpenClubs_Click"/>
+            </MenuItem>
+            <MenuItem x:Name="MenuTrainings" Header="Тренировки" HorizontalContentAlignment="Center">
+                <MenuItem Header="Расписание" Click="OpenTrainings_Click"/>
+            </MenuItem>
+            <MenuItem x:Name="MenuCompetitions" Header="Соревнования">
+                <MenuItem Header="Список соревнований" Click="OpenCompetitions_Click"/>
+                <MenuItem Header="Заявки" Click="OpenApplications_Click"/>
+                <MenuItem Header="Награды" Click="OpenAwards_Click"/>
+            </MenuItem>
+            <MenuItem x:Name="MenuFacilities" Header="Сооружения">
+                <MenuItem Header="Все сооружения" Click="OpenFacilities_Click"/>
+            </MenuItem>
+            <MenuItem x:Name="MenuCoaches" Header="Тренеры" Click="OpenCoaches_Click"/>
+            <MenuItem x:Name="MenuOrganizers" Header="Организаторы" Click="OpenOrganizers_Click"/>
+            <MenuItem x:Name="MenuReports" Header="Отчеты" Click="OpenReports_Click"/>
+            <MenuItem x:Name="MenuLogs" Header="Журнал событий" Click="OpenLogs_Click"/>
+        </Menu>
+
+        <ContentControl Grid.Row="2" x:Name="MainContent"  Background="{StaticResource BackgroundColor}"/>
+    </Grid></Window>

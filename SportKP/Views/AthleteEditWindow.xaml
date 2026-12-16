@@ -1,0 +1,48 @@
+﻿<Window x:Class="SportKP.Views.AthleteEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование спортсмена" Height="550" Width="400"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0">
+            <StackPanel>
+                <TextBlock Text="Фамилия*" FontWeight="Bold"/>
+                <TextBox x:Name="LastNameBox" Height="30" Margin="0,2,0,10" Padding="5,0" VerticalContentAlignment="Center"/>
+
+                <TextBlock Text="Имя*" FontWeight="Bold"/>
+                <TextBox x:Name="FirstNameBox" Height="30" Margin="0,2,0,10" Padding="5,0" VerticalContentAlignment="Center"/>
+
+                <TextBlock Text="Отчество" FontWeight="Bold"/>
+                <TextBox x:Name="MiddleNameBox" Height="30" Margin="0,2,0,10" Padding="5,0" VerticalContentAlignment="Center"/>
+
+                <TextBlock Text="Пол*" FontWeight="Bold"/>
+                <ComboBox x:Name="GenderBox" Height="30" Margin="0,2,0,10">
+                    <ComboBoxItem Content="Мужской" Tag="мужской"/>
+                    <ComboBoxItem Content="Женский" Tag="женский"/>
+                </ComboBox>
+
+                <TextBlock Text="Спортивный клуб* (Связь)" FontWeight="Bold"/>
+                <ComboBox x:Name="ClubBox" DisplayMemberPath="name" SelectedValuePath="club_id" Height="30" Margin="0,2,0,10"/>
+
+                <TextBlock Text="Спортивный разряд" FontWeight="Bold"/>
+                <TextBox x:Name="RankBox" Height="30" Margin="0,2,0,10" Padding="5,0" VerticalContentAlignment="Center"/>
+
+                <TextBlock Text="Дата начала карьеры*" FontWeight="Bold"/>
+                <DatePicker x:Name="StartDatePicker" Height="30" Margin="0,2,0,10" SelectedDateFormat="Short"/>
+
+                <TextBlock Text="Дата окончания карьеры" FontWeight="Bold"/>
+                <DatePicker x:Name="EndDatePicker" Height="30" Margin="0,2,0,10" SelectedDateFormat="Short"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Сохранить" Width="100" Height="35" Margin="0,0,10,0" Style="{StaticResource PrimaryDarkButton}"  Click="Save_Click"/>
+            <Button Content="Отмена" Width="80" Height="35" Style="{StaticResource DangerButton}"  Click="Cancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

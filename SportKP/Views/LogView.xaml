@@ -1,0 +1,65 @@
+﻿<UserControl x:Class="SportKP.Views.LogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+            <TextBlock Text="Журнал событий" FontSize="24" FontWeight="Bold" Foreground="#2C2C54" VerticalAlignment="Center"/>
+            <Button x:Name="BtnRefresh" Content="Обновить" Margin="20,0,0,0" Width="120" Height="30"
+                    Click="BtnRefresh_Click"/>
+        </StackPanel>
+
+        <TabControl Grid.Row="1" Background="White" BorderThickness="0">
+            <TabItem Header="Заявки">
+                <DataGrid x:Name="ApplicationsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                          GridLinesVisibility="Horizontal" AlternatingRowBackground="#F5F7FB" Margin="5">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID Лога" Binding="{Binding log_id}" Width="70"/>
+                        <DataGridTextColumn Header="ID Заявки" Binding="{Binding application_id}" Width="80"/>
+                        <DataGridTextColumn Header="Действие" Binding="{Binding action_type}" Width="90"/>
+                        <DataGridTextColumn Header="Старый статус" Binding="{Binding old_status}" Width="130"/>
+                        <DataGridTextColumn Header="Новый статус" Binding="{Binding new_status}" Width="130"/>
+                        <DataGridTextColumn Header="Дата/Время" Binding="{Binding changed_at, StringFormat=dd.MM.yyyy HH:mm:ss}" Width="150"/>
+                        <DataGridTextColumn Header="Кто (БД)" Binding="{Binding changed_by}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <TabItem Header="Тренировки">
+                <DataGrid x:Name="TrainingsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                          GridLinesVisibility="Horizontal" AlternatingRowBackground="#F5F7FB" Margin="5">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID Лога" Binding="{Binding log_id}" Width="70"/>
+                        <DataGridTextColumn Header="ID Тренировки" Binding="{Binding training_id}" Width="100"/>
+                        <DataGridTextColumn Header="Действие" Binding="{Binding action_type}" Width="90"/>
+                        <DataGridTextColumn Header="ID Тренера" Binding="{Binding coach_id}" Width="90"/>
+                        <DataGridTextColumn Header="Дата тренировки" Binding="{Binding training_date, StringFormat=dd.MM.yyyy HH:mm}" Width="140"/>
+                        <DataGridTextColumn Header="Длит. (мин)" Binding="{Binding duration_minutes}" Width="90"/>
+                        <DataGridTextColumn Header="Дата/Время лога" Binding="{Binding changed_at, StringFormat=dd.MM.yyyy HH:mm:ss}" Width="150"/>
+                        <DataGridTextColumn Header="Кто (БД)" Binding="{Binding changed_by}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <TabItem Header="Соревнования">
+                <DataGrid x:Name="CompetitionsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                          GridLinesVisibility="Horizontal" AlternatingRowBackground="#F5F7FB" Margin="5">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID Лога" Binding="{Binding log_id}" Width="70"/>
+                        <DataGridTextColumn Header="ID Соревн." Binding="{Binding competition_id}" Width="90"/>
+                        <DataGridTextColumn Header="Действие" Binding="{Binding action_type}" Width="90"/>
+                        <DataGridTextColumn Header="Название" Binding="{Binding name}" Width="*"/>
+                        <DataGridTextColumn Header="Старт" Binding="{Binding start_date, StringFormat=dd.MM.yyyy}" Width="100"/>
+                        <DataGridTextColumn Header="Конец" Binding="{Binding end_date, StringFormat=dd.MM.yyyy}" Width="100"/>
+                        <DataGridTextColumn Header="Дата/Время лога" Binding="{Binding changed_at, StringFormat=dd.MM.yyyy HH:mm:ss}" Width="150"/>
+                        <DataGridTextColumn Header="Кто (БД)" Binding="{Binding changed_by}" Width="110"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>
